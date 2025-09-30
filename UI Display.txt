@@ -1,0 +1,141 @@
+// UI Display
+
+ cout <<"     "<< "--------"<< endl;;
+    cout <<"     "<< "|      |" << endl;
+    cout <<"     "<< "|      |" << endl;
+    cout <<"     "<< "|      |" << endl;
+    cout <<"     "<< "|      |" << endl;
+    cout <<"     "<< "|      |" << endl;
+    cout <<"     "<< "--------";
+
+
+
+// Open Book Function
+
+ char a;
+    int in = 0, fin;
+    do
+    {
+        ifstream fp;
+        fp.open("Elon Musk.txt");
+        fp.seekg(in, ios :: cur);
+
+        in = fp.tellg();
+        fin = in + 5000;
+
+        while(fin > in)
+        {
+            string s;
+            fp >> s;
+            cout << s << " " ;
+            in = fp.tellg();
+            if(fp.eof() != 0)
+            {
+                break;
+            }
+        }
+
+
+// Next Page
+
+
+
+
+   if( a == 'n')
+   {
+       fin = in + 5000;
+
+       while(fin > in)
+        {
+            string s;
+            fp >> s;
+            cout << s << " " ;
+            in = fp.tellg();
+            if(fp.eof() != 0)
+            {
+                break;
+            }
+   }
+   }
+   
+   
+   
+   
+   
+   //Previous Page
+   
+   
+   
+   
+      else if( a == 'p')
+   {
+       if(in > 10000)
+       {
+          in = in - 10000;
+       }
+       else
+       {
+           in = 0;
+       }
+       fin = in + 5000;
+       fp.seekg(in, ios :: beg);
+
+       while(fin > in)
+        {
+            string s;
+            fp >> s;
+            cout << s << " " ;
+            in = fp.tellg();
+            if(fp.eof() != 0)
+            {
+                break;
+            }
+
+   }
+}
+
+
+//goto:
+
+else if( a == 'g')
+   {
+       char cnt;
+       cout << "Do you want to go to The Beginning of the book" << endl;
+       cout << "Do you want to go to The End of the book" << endl;
+       cout << "search by page number" << endl;
+       if(cnt == 'a')
+       {
+           in = 0;
+           fp.seekg(in, ios :: beg);
+           nextpage();
+       }
+       else if(cnt == 'b');
+       {
+           fp.seekg(-5000, ios :: end);
+           
+           in=fp.tellg;
+           nextpage();
+       }
+       
+       else if (cnt == 'p')
+       {
+           int page;
+           cout << "page no: "
+           cin >> page;
+           
+           in = 10*5000 - 5000;
+           fp.seekg(in, ios :: beg);
+           nextpage();
+       }
+   }
+
+
+
+
+
+
+
+
+
+   
+   

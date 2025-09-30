@@ -1,0 +1,6 @@
+# depslib dependency file v1.0
+1695535668 source:d:\code\ebook reader\main.cpp
+	<iostream>
+	<fstream>
+	<conio.h>
+
